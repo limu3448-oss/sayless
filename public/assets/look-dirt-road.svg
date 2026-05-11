@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">relaxed dirt-ground fit</title>
+  <desc id="desc">A relaxed outdoor streetwear illustration on a dirt road with vintage mountain colors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9c9b2"/>
+      <stop offset=".55" stop-color="#738060"/>
+      <stop offset="1" stop-color="#5d4938"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="4" seed="8"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .13"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <path d="M0 360c145-53 246-44 360-8 137 43 280 22 540-78v312c-175 34-306 29-452-24C286 503 143 512 0 565z" fill="#303827" opacity=".54"/>
+  <path d="M0 731c206-108 469-131 900-100v569H0z" fill="#342d24"/>
+  <path d="M345 1200c28-159 62-316 106-475 40-143 80-246 127-312" fill="none" stroke="#927052" stroke-width="84" opacity=".92"/>
+  <path d="M366 1200c21-150 54-305 95-456 39-142 80-245 128-315" fill="none" stroke="#d2c1a3" stroke-width="18" opacity=".42"/>
+  <g transform="translate(314 372)">
+    <path d="M112 0c42 0 74 31 74 72 0 39-32 70-74 70-41 0-73-31-73-70 0-41 32-72 73-72z" fill="#1b1714"/>
+    <path d="M52 137h120l55 226H4z" fill="#b95736"/>
+    <path d="M45 162c-74 37-117 97-128 180l74 28 62-133z" fill="#21302d"/>
+    <path d="M174 163c64 43 105 104 119 177l-67 36-67-139z" fill="#21302d"/>
+    <path d="M25 363h88L64 574l-96-2z" fill="#2d3741"/>
+    <path d="M121 363h88l82 206-92 10z" fill="#26323f"/>
+    <path d="M-48 584H64l-12 48H-68zM195 584h111l15 49H200z" fill="#151512"/>
+    <rect x="72" y="183" width="78" height="23" fill="#e5d8bd"/>
+    <path d="M55 251h132" stroke="#151512" stroke-width="12" opacity=".58"/>
+  </g>
+  <g fill="#ebe4d4" opacity=".76" font-family="Arial, sans-serif" font-weight="800" letter-spacing="7">
+    <text x="44" y="78" font-size="24">DIRT ROAD FIT</text>
+    <text x="44" y="114" font-size="16">WASHED SHELL / BAGGY CUT / EASY MOVEMENT</text>
+  </g>
+  <rect x="28" y="28" width="844" height="1144" fill="none" stroke="#ebe4d4" stroke-width="2" opacity=".26"/>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".78"/>
+</svg>

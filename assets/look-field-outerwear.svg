@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">field outerwear mood</title>
+  <desc id="desc">A field outerwear mood image in new vintage streetwear style with utility pockets and open sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8c5c3"/>
+      <stop offset=".46" stop-color="#d8ccb4"/>
+      <stop offset="1" stop-color="#6f795e"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .14"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="718" cy="172" r="126" fill="#f2e4bf" opacity=".5"/>
+  <path d="M0 515c136-82 251-97 378-37 187 88 347 36 522-64v786H0z" fill="#586b45"/>
+  <path d="M0 702c172-46 325-32 493 34 133 53 264 64 407 29v435H0z" fill="#22261f" opacity=".76"/>
+  <g transform="translate(296 246)">
+    <path d="M151 18c45 0 78 36 78 80 0 42-33 76-78 76-44 0-78-34-78-76 0-44 34-80 78-80z" fill="#171512"/>
+    <path d="M66 168h174l45 302H16z" fill="#3d4d3a"/>
+    <path d="M81 196h51v102H70zM168 196h51v102h-62z" fill="#20251f" opacity=".55"/>
+    <path d="M36 204c-74 64-104 144-89 237l84 10 47-178z" fill="#8b694d"/>
+    <path d="M239 204c76 60 116 141 119 236l-81 21-62-188z" fill="#8b694d"/>
+    <path d="M43 470h103L98 793H-5z" fill="#5e7280"/>
+    <path d="M157 470h101l65 323H215z" fill="#526979"/>
+    <path d="M-24 804H99l-8 50H-44zM211 804h126l18 50H216z" fill="#151512"/>
+    <rect x="107" y="222" width="92" height="20" fill="#ebe4d4"/>
+    <path d="M105 166c36 26 77 26 116 0" fill="none" stroke="#ebe4d4" stroke-width="11" opacity=".85"/>
+  </g>
+  <path d="M72 232h186M642 316h168M68 990h246" stroke="#ebe4d4" stroke-width="7" opacity=".36"/>
+  <g fill="#151512" opacity=".68" font-family="Arial, sans-serif" font-weight="900" letter-spacing="7">
+    <text x="46" y="76" font-size="24">FIELD OUTERWEAR</text>
+    <text x="46" y="112" font-size="16">UTILITY POCKETS / OPEN SKY / CITY BORN</text>
+  </g>
+  <rect x="28" y="28" width="844" height="1144" fill="none" stroke="#151512" stroke-width="2" opacity=".2"/>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".78"/>
+</svg>

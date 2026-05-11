@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title desc">
+  <title id="title">grass side streetwear</title>
+  <desc id="desc">A new vintage outdoor streetwear illustration with loose denim, field colors, and relaxed youth styling.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9d1bd"/>
+      <stop offset="0.52" stop-color="#aeb69b"/>
+      <stop offset="1" stop-color="#596846"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="28%" cy="18%" r="50%">
+      <stop offset="0" stop-color="#f4e9c7" stop-opacity=".95"/>
+      <stop offset=".72" stop-color="#f4e9c7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="21"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .16"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <rect width="900" height="1200" fill="url(#sun)"/>
+  <path d="M0 805c143-78 264-92 399-50 175 54 322 5 501-84v529H0z" fill="#45553a"/>
+  <path d="M0 930c120-44 272-28 410 19 175 60 310 25 490-54v305H0z" fill="#22241c" opacity=".68"/>
+  <path d="M128 450c98-58 164-82 258-73 112 10 181-46 290-107" fill="none" stroke="#ebe4d4" stroke-width="8" opacity=".38"/>
+  <g transform="translate(330 320)">
+    <path d="M95 75c36 0 66 30 66 67 0 35-30 64-66 64s-66-29-66-64c0-37 30-67 66-67z" fill="#2a241e"/>
+    <path d="M47 186h100l42 238H17z" fill="#8d9a6b"/>
+    <path d="M54 210c-52 48-78 112-72 193l67 11 28-157z" fill="#2f3229"/>
+    <path d="M139 211c53 48 85 113 85 187l-66 19-33-160z" fill="#2f3229"/>
+    <path d="M32 424h72l-31 314H-9z" fill="#526f86"/>
+    <path d="M111 424h72l39 314h-84z" fill="#465f78"/>
+    <path d="M55 492h49l-13 150H45zM131 492h47l19 150h-44z" fill="#20313d" opacity=".36"/>
+    <path d="M-16 744h106l-9 45H-34zM128 744h111l17 45H136z" fill="#151512"/>
+    <rect x="70" y="236" width="56" height="18" fill="#ebe4d4" opacity=".92"/>
+    <path d="M60 204h72" stroke="#151512" stroke-width="10"/>
+  </g>
+  <g fill="#ebe4d4" opacity=".76" font-family="Arial, sans-serif" font-weight="800" letter-spacing="7">
+    <text x="44" y="76" font-size="24">SAYLESS FIELD ISSUE</text>
+    <text x="44" y="112" font-size="16">LOOSE DENIM / GRASS SIDE / NEW VINTAGE</text>
+  </g>
+  <rect x="28" y="28" width="844" height="1144" fill="none" stroke="#ebe4d4" stroke-width="2" opacity=".32"/>
+  <rect width="900" height="1200" filter="url(#grain)" opacity=".72"/>
+</svg>

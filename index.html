@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sayless | new vintage fieldwear</title>
+  <style>
+    :root {
+      --paper: #ebe4d4;
+      --paper-deep: #ded4bd;
+      --ink: #151512;
+      --muted: #6c685e;
+      --field: #586b45;
+      --moss: #748060;
+      --denim: #667a86;
+      --mud: #8b694d;
+      --rust: #a65032;
+      --line: rgba(21, 21, 18, 0.16);
+      --shadow: 0 22px 70px rgba(33, 31, 24, 0.16);
+      --font-display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      --font-body: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(116, 128, 96, 0.22), transparent 26rem),
+        radial-gradient(circle at 84% 26%, rgba(102, 122, 134, 0.16), transparent 24rem),
+        linear-gradient(135deg, #f0eadc 0%, #ded2b8 100%);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.21;
+      background-image:
+        linear-gradient(rgba(21, 21, 18, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 21, 18, 0.05) 1px, transparent 1px);
+      background-size: 4px 4px, 4px 4px;
+      mix-blend-mode: multiply;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 18px clamp(18px, 4vw, 52px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--paper);
+      mix-blend-mode: difference;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 0.8;
+      letter-spacing: 0;
+      text-transform: lowercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 34px);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 8px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 3px;
+      height: 2px;
+      background: currentColor;
+      transition: right 180ms ease;
+    }
+
+    .nav-links a:hover::after {
+      right: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      position: absolute;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle::before {
+      transform: translateY(-6px);
+    }
+
+    .menu-toggle::after {
+      transform: translateY(6px);
+    }
+
+    body.menu-open .menu-toggle span {
+      opacity: 0;
+    }
+
+    body.menu-open .menu-toggle::before {
+      transform: rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle::after {
+      transform: rotate(-45deg);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      padding: 120px clamp(20px, 5vw, 72px) 44px;
+      color: #f4eddd;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(12, 13, 11, 0.14) 0%, rgba(12, 13, 11, 0.64) 70%, rgba(12, 13, 11, 0.86) 100%),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=84") center/cover;
+      filter: saturate(0.8) contrast(1.04);
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "SL-1998 / OUTSIDE THE CITY / FIELD ISSUE";
+      position: absolute;
+      right: clamp(16px, 3vw, 48px);
+      top: 52%;
+      z-index: -1;
+      writing-mode: vertical-rl;
+      color: rgba(244, 237, 221, 0.58);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+    }
+
+    .hero-content {
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border: 1px solid rgba(244, 237, 221, 0.44);
+      background: rgba(21, 21, 18, 0.18);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--rust);
+      border-radius: 999px;
+    }
+
+    h1 {
+      margin: 22px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(72px, 19vw, 255px);
+      line-height: 0.72;
+      letter-spacing: 0;
+      text-transform: lowercase;
+      text-wrap: balance;
+    }
+
+    .hero-copy {
+      display: grid;
+      grid-template-columns: minmax(240px, 580px) auto;
+      align-items: end;
+      gap: clamp(22px, 7vw, 90px);
+      max-width: 1000px;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      font-size: clamp(17px, 2vw, 26px);
+      line-height: 1.55;
+      font-weight: 700;
+      color: rgba(244, 237, 221, 0.91);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid currentColor;
+      padding: 14px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      color: var(--paper);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost {
+      color: inherit;
+      background: transparent;
+    }
+
+    .btn-paper {
+      color: var(--ink);
+      background: var(--paper);
+      border-color: var(--paper);
+    }
+
+    .scroll-note {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 74px minmax(0, 280px);
+      gap: 14px;
+      align-items: center;
+      color: rgba(244, 237, 221, 0.68);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .scroll-note::before {
+      content: "";
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section {
+      padding: clamp(64px, 9vw, 128px) clamp(20px, 5vw, 72px);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(240px, 0.55fr);
+      gap: clamp(24px, 7vw, 90px);
+      align-items: end;
+      margin-bottom: clamp(28px, 5vw, 58px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rust);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 8vw, 126px);
+      line-height: 0.86;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-head p,
+    .manifesto-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.8;
+      font-weight: 650;
+    }
+
+    .drop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .drop-card {
+      min-height: 510px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(235, 228, 212, 0.48);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-card::before {
+      content: attr(data-id);
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      color: var(--paper);
+      background: rgba(21, 21, 18, 0.68);
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+    }
+
+    .drop-media {
+      min-height: 340px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--paper-deep), var(--moss));
+    }
+
+    .drop-media img,
+    .look img {
+      transition: transform 520ms ease, filter 520ms ease;
+      filter: saturate(0.78) contrast(1.03);
+    }
+
+    .drop-card:hover img,
+    .look:hover img {
+      transform: scale(1.055);
+      filter: saturate(0.95) contrast(1.08);
+    }
+
+    .drop-info {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .drop-info h3 {
+      margin: 0;
+      font-size: clamp(19px, 2vw, 25px);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .drop-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      font-weight: 650;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255, 250, 237, 0.34);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lookbook {
+      background:
+        linear-gradient(rgba(21, 21, 18, 0.04), rgba(21, 21, 18, 0.04)),
+        var(--ink);
+      color: var(--paper);
+    }
+
+    .lookbook .section-head p {
+      color: rgba(235, 228, 212, 0.72);
+    }
+
+    .lookbook .eyebrow {
+      color: #d27a52;
+    }
+
+    .look-grid {
+      display: grid;
+      grid-template-columns: 1.14fr 0.72fr 0.92fr;
+      grid-auto-rows: minmax(180px, 22vw);
+      gap: clamp(10px, 1.6vw, 20px);
+      align-items: stretch;
+    }
+
+    .look {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(116, 128, 96, 0.38), rgba(21, 21, 18, 0.88)),
+        repeating-linear-gradient(0deg, rgba(235, 228, 212, 0.06) 0 1px, transparent 1px 4px),
+        #292820;
+      box-shadow: 0 0 0 1px rgba(235, 228, 212, 0.12);
+      min-height: 220px;
+    }
+
+    .look::before {
+      content: attr(data-fallback);
+      position: absolute;
+      inset: 18px;
+      display: grid;
+      place-items: center;
+      color: rgba(235, 228, 212, 0.5);
+      border: 1px dashed rgba(235, 228, 212, 0.28);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      line-height: 1.8;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .look img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .look.image-error img {
+      opacity: 0;
+    }
+
+    .look:nth-child(1) {
+      grid-row: span 2;
+      transform: rotate(-1.2deg);
+    }
+
+    .look:nth-child(2) {
+      transform: rotate(1.3deg);
+    }
+
+    .look:nth-child(3) {
+      grid-row: span 2;
+      transform: rotate(0.7deg);
+    }
+
+    .look:nth-child(4) {
+      transform: rotate(-0.6deg);
+    }
+
+    .look:nth-child(5) {
+      grid-column: span 2;
+      transform: rotate(0.8deg);
+    }
+
+    .look span {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 7px 9px;
+      background: rgba(21, 21, 18, 0.72);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .manifesto {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.72fr);
+      gap: clamp(30px, 8vw, 108px);
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(116, 128, 96, 0.13), transparent 48%),
+        var(--paper);
+    }
+
+    .manifesto-poster {
+      position: relative;
+      min-height: 620px;
+      padding: clamp(18px, 3vw, 34px);
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(180deg, rgba(21, 21, 18, 0.08), rgba(21, 21, 18, 0.34)),
+        url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=84") center/cover;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--paper);
+    }
+
+    .manifesto-poster::before {
+      content: "FIELD TESTED\A CITY BORN\A SAY LESS";
+      white-space: pre;
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      padding: 10px;
+      border: 1px solid rgba(235, 228, 212, 0.5);
+      font-size: 11px;
+      font-weight: 950;
+      line-height: 1.6;
+      letter-spacing: 0.12em;
+    }
+
+    .poster-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7vw, 112px);
+      line-height: 0.86;
+      text-transform: uppercase;
+    }
+
+    .manifesto-copy {
+      display: grid;
+      gap: 24px;
+    }
+
+    .manifesto-copy blockquote {
+      margin: 0;
+      padding-left: 22px;
+      border-left: 4px solid var(--rust);
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 78px);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .notes-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .note {
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: rgba(255, 250, 237, 0.48);
+      min-height: 108px;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 14px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .note span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .subscribe {
+      padding-bottom: clamp(52px, 8vw, 92px);
+    }
+
+    .subscribe-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.74fr);
+      gap: clamp(28px, 8vw, 120px);
+      align-items: end;
+      padding: clamp(24px, 4vw, 48px);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(88, 107, 69, 0.15), rgba(102, 122, 134, 0.12)),
+        rgba(235, 228, 212, 0.72);
+      box-shadow: var(--shadow);
+    }
+
+    .subscribe h2 {
+      font-size: clamp(42px, 8vw, 118px);
+    }
+
+    .subscribe p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 650;
+    }
+
+    .signup {
+      display: grid;
+      gap: 12px;
+    }
+
+    .signup-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      border: 1px solid var(--ink);
+      background: #f6efdf;
+      min-height: 58px;
+    }
+
+    .signup input {
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      padding: 0 16px;
+      color: var(--ink);
+      font: 800 15px var(--font-body);
+      outline: 0;
+    }
+
+    .signup button {
+      border: 0;
+      border-left: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 20px;
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .form-status {
+      min-height: 22px;
+      color: var(--field);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px clamp(20px, 5vw, 72px);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .site-footer span:nth-child(2) {
+      color: var(--field);
+    }
+
+    @media (max-width: 1040px) {
+      .drop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .drop-card {
+        min-height: 470px;
+      }
+
+      .manifesto,
+      .subscribe-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 14px 18px;
+        color: var(--paper);
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        position: relative;
+        z-index: 31;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 26px;
+        color: var(--paper);
+        background: rgba(21, 21, 18, 0.94);
+        transform: translateY(-100%);
+        transition: transform 220ms ease;
+        font-size: 18px;
+      }
+
+      body.menu-open .nav-links {
+        transform: translateY(0);
+      }
+
+      .hero {
+        min-height: 92svh;
+        padding: 104px 20px 34px;
+      }
+
+      .hero::after {
+        display: none;
+      }
+
+      .hero-copy,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 160px;
+      }
+
+      .scroll-note {
+        margin-top: 42px;
+        grid-template-columns: 52px minmax(0, 1fr);
+      }
+
+      .section {
+        padding: 60px 18px;
+      }
+
+      .drop-grid,
+      .notes-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .drop-card {
+        min-height: auto;
+      }
+
+      .drop-media {
+        min-height: 300px;
+      }
+
+      .look-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: minmax(270px, auto);
+      }
+
+      .look,
+      .look:nth-child(1),
+      .look:nth-child(2),
+      .look:nth-child(3),
+      .look:nth-child(4),
+      .look:nth-child(5) {
+        grid-row: auto;
+        grid-column: auto;
+        transform: none;
+      }
+
+      .manifesto-poster {
+        min-height: 460px;
+      }
+
+      .signup-row {
+        grid-template-columns: 1fr;
+      }
+
+      .signup button {
+        min-height: 52px;
+        border-left: 0;
+        border-top: 1px solid var(--ink);
+      }
+
+      .site-footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-mark" href="#top" aria-label="sayless home">sayless</a>
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+      <span></span>
+    </button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#drop">Drop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="sayless brand introduction">
+      <div class="hero-content">
+        <div class="kicker">new vintage fieldwear</div>
+        <h1>sayless</h1>
+        <div class="hero-copy">
+          <p>少说一点，去追风、追路、追热爱。生在城市的边缘，也一直向旷野那边走。</p>
+          <div class="hero-actions">
+            <a class="btn btn-paper" href="#drop">看本季 Drop</a>
+            <a class="btn btn-ghost" href="#manifesto">读品牌宣言</a>
+          </div>
+        </div>
+        <div class="scroll-note">city born, field chasing, made for everyday escape</div>
+      </div>
+    </section>
+
+    <section class="section" id="drop">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Drop Preview / 01</p>
+          <h2>旧衣柜里的新风</h2>
+        </div>
+        <p>宽松廓形、做旧纹理、山系口袋和轻朋克小细节混在一起。不是为了看起来很用力，只是出门时刚好能装下今天的自由。</p>
+      </div>
+
+      <div class="drop-grid">
+        <article class="drop-card" data-id="SL-01">
+          <div class="drop-media">
+            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=82" alt="做旧卫衣与复古街头单品" />
+          </div>
+          <div class="drop-info">
+            <h3>washed trail hoodie</h3>
+            <p>褪色卫衣，宽肩落袖，像从旧唱片店一路穿到山口。</p>
+            <div class="tag-row">
+              <span class="tag">washed cotton</span>
+              <span class="tag">boxy fit</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="drop-card" data-id="SL-02">
+          <div class="drop-media">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=82" alt="宽松工装裤与街头穿搭" />
+          </div>
+          <div class="drop-info">
+            <h3>loose cargo denim</h3>
+            <p>牛仔蓝里加一点泥土感，口袋够多，步子也可以更大。</p>
+            <div class="tag-row">
+              <span class="tag">cargo pocket</span>
+              <span class="tag">faded denim</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="drop-card" data-id="SL-03">
+          <div class="drop-media">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=82" alt="格纹外套与复古混搭" />
+          </div>
+          <div class="drop-info">
+            <h3>check field shirt</h3>
+            <p>旧格纹、硬挺下摆、轻微毛边，适合叠穿在白 T 外面。</p>
+            <div class="tag-row">
+              <span class="tag">vintage check</span>
+              <span class="tag">layer ready</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="drop-card" data-id="SL-04">
+          <div class="drop-media">
+            <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=82" alt="机能背心与户外街头风格" />
+          </div>
+          <div class="drop-info">
+            <h3>utility vest shell</h3>
+            <p>山系机能背心，轻、能装、不抢戏，给日常留一点野路子。</p>
+            <div class="tag-row">
+              <span class="tag">utility</span>
+              <span class="tag">city hiking</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section lookbook" id="lookbook">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Lookbook / 02</p>
+          <h2>城市和旷野之间</h2>
+        </div>
+        <p>像一组没有摆拍感的路上照片：旧街区、草坡、山路、便利店门口。衣服不替你说话，只陪你跑远一点。</p>
+      </div>
+
+      <div class="look-grid">
+        <figure class="look" data-fallback="soft field streetwear">
+          <img src="assets/look-field-street.svg" alt="草地边穿着宽松机能单品的松弛街头造型" />
+          <span>grass side streetwear</span>
+        </figure>
+        <figure class="look" data-fallback="relaxed outdoor pose">
+          <img src="assets/look-dirt-road.svg" alt="年轻人在泥土地面和山系色彩里的松弛潮流穿搭" />
+          <span>relaxed dirt-ground fit</span>
+        </figure>
+        <figure class="look" data-fallback="field outerwear mood">
+          <img src="assets/look-field-outerwear.svg" alt="城市边缘草地路径上的山系街头外套造型" />
+          <span>field outerwear mood</span>
+        </figure>
+        <figure class="look" data-fallback="youth outdoor street">
+          <img src="https://images.pexels.com/photos/29463957/pexels-photo-29463957.jpeg?auto=compress&cs=tinysrgb&w=900" alt="户外蓝天下张开双臂的宽松潮流穿搭" />
+          <span>open-sky youth uniform</span>
+        </figure>
+        <figure class="look" data-fallback="fabric memory notes">
+          <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1300&q=82" alt="潮牌服装陈列与复古色彩" />
+          <span>drop notes / fabric memory</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="manifesto">
+      <div class="manifesto-poster">
+        <p class="poster-title">born in the city<br />chasing the field</p>
+      </div>
+      <div class="manifesto-copy">
+        <div>
+          <p class="eyebrow">Manifesto / 03</p>
+          <h2>不用解释太多</h2>
+        </div>
+        <blockquote>少说，出发。</blockquote>
+        <p>sayless 做的是能被反复穿出门的衣服。它有街头的松弛，也有户外的实用；有美式复古的旧感，也有亚洲日常里的清爽比例。</p>
+        <p>我们喜欢那些不完美的痕迹：洗旧的颜色、被风吹皱的衣角、塞得下耳机和车票的口袋。城市给你速度，旷野给你方向。</p>
+        <div class="notes-strip">
+          <div class="note">
+            <strong>Silhouette</strong>
+            <span>宽松但不拖沓，适合叠穿和日常移动。</span>
+          </div>
+          <div class="note">
+            <strong>Texture</strong>
+            <span>水洗、毛边、旧棉、格纹和轻微做旧。</span>
+          </div>
+          <div class="note">
+            <strong>Utility</strong>
+            <span>机能口袋、耐穿面料、城市通勤到短途出走。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section subscribe" id="subscribe">
+      <div class="subscribe-panel">
+        <div>
+          <p class="eyebrow">Subscribe / 04</p>
+          <h2>下一次风起前通知你</h2>
+          <p>留下邮箱，接收 sayless 新品 Drop、Lookbook 和不定期的 field notes。没有噪音，只有值得出门的消息。</p>
+        </div>
+        <form class="signup" id="signup">
+          <div class="signup-row">
+            <input type="email" id="email" placeholder="yourmail@example.com" aria-label="邮箱地址" required />
+            <button type="submit">Notify me</button>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>sayless studio / 2026</span>
+    <span>主理人：barry</span>
+    <span>new vintage fieldwear for everyday escape</span>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const signup = document.querySelector("#signup");
+    const formStatus = document.querySelector("#formStatus");
+    const lookbookImages = document.querySelectorAll(".look img");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "关闭菜单" : "打开菜单");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "打开菜单");
+      });
+    });
+
+    signup.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.querySelector("#email");
+      if (!email.checkValidity()) {
+        formStatus.textContent = "先填一个能收到风声的邮箱。";
+        email.focus();
+        return;
+      }
+      formStatus.textContent = "已收到。下一次 Drop 前，我们会轻轻敲门。";
+      signup.reset();
+    });
+
+    lookbookImages.forEach((image) => {
+      image.addEventListener("error", () => {
+        image.closest(".look").classList.add("image-error");
+        image.removeAttribute("src");
+      });
+    });
+  </script>
+</body>
+</html>
